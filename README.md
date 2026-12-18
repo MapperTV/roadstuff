@@ -8,7 +8,7 @@ Road Stuff is a Minecraft MODification which adds road blocks and items related 
 
 Original mod page: http://minecraft.curseforge.com/projects/road-stuff
 
-Current version: 1.0.3 alpha for 1.7.10 on Trainctaft.cz server
+Current version: 1.0.3c for 1.7.10 on Trainctaft.cz server
 
 Currently including:
 - Asphalt road blocks
