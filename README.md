@@ -1,16 +1,16 @@
-![Logo](https://mapper.tv/minecraft/roadstuff/roadstuff_banner.png)
 # Road Stuff
-A Minecraft modification by Mapper
-For Minecraft 1.17.1
+A Minecraft modification by Mapper for Minecraft 1.18.2
+
+1.18.2 version was ported from 1.18.1 by Aero-Tech: https://github.com/Aero-Tech
 
 
 Road Stuff is a Minecraft modification which adds road blocks and items related to roads.
 
-To download the alpha builds, you can visit the CurseForge page: http://minecraft.curseforge.com/projects/road-stuff (note that 1.7.10 versions can still be found here as well).
+To download the builds, you can visit the CurseForge page: https://www.curseforge.com/minecraft/mc-mods/road-stuff
 
 Roadmap:  
-• Asphalt and concrete base blocks  
-• Bitumen ore, item and generation (with config)  
+• Asphalt and concrete base blocks ✔️  
+• Bitumen ore, item and generation (with config) ✔️  
 • Paintbrush and paint buckets ✔️  
 • Road line variants paintable with the paintbrush ✔️  
 • Traffic cone (orange default color) ✔️  
