@@ -15,7 +15,7 @@ Roadmap:
 • Miscellaneous items (reflectors etc) ✔️  
 • More paintbrush GUI functionnality (pinned patterns etc) ✔️  
 • Road "slope" blocks (similar to snow layer block from Minecraft) ✔️  
-• Update to Neoforge 1.21.1 [TODO] 
+• Update to Neoforge 1.21.1 [TODO]  
 • Traffic signs system [TODO]  
 • Traffic lights system [TODO]  
 
