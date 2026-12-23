@@ -1,8 +1,5 @@
 # Road Stuff
-A Minecraft modification by Mapper for Minecraft 1.19.2
-
-1.19.2 version was ported from 1.18.2 by Aero-Tech: https://github.com/Aero-Tech
-
+A Minecraft modification by Mapper for Minecraft 1.20.1
 
 Road Stuff is a Minecraft modification which adds road blocks and items related to roads.
 
@@ -18,6 +15,7 @@ Roadmap:
 • Miscellaneous items (reflectors etc) ✔️  
 • More paintbrush GUI functionnality (pinned patterns etc) ✔️  
 • Road "slope" blocks (similar to snow layer block from Minecraft) ✔️  
+• Update to Neoforge 1.21.1 [TODO] 
 • Traffic signs system [TODO]  
 • Traffic lights system [TODO]  
 
