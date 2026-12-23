@@ -17,5 +17,6 @@
       "name": "block.roadstuff.bitumen_block",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/bitumen_block"
 }

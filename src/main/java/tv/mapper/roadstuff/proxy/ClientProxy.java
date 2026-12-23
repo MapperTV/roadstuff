@@ -18,7 +18,7 @@ public class ClientProxy implements IProxy
     {
         ModColorHandler.registerBlockColor();
 
-        ItemProperties.register(RSItemRegistry.PAINT_BUCKET_ITEM.get(), new ResourceLocation("color"), (itemStack, world, entity, id) ->
+        ItemProperties.register(RSItemRegistry.PAINT_BUCKET_ITEM.get(), ResourceLocation.parse("color"), (itemStack, world, entity, id) ->
         {
             if(itemStack.hasTag())
             {
@@ -35,7 +35,7 @@ public class ClientProxy implements IProxy
 
         for(RegistryObject<Item> item : RSItemRegistry.MOD_PAINTBRUSHES)
         {
-            ItemProperties.register(item.get(), new ResourceLocation("color"), (itemStack, world, entity, id) ->
+            ItemProperties.register(item.get(), ResourceLocation.parse("color"), (itemStack, world, entity, id) ->
             {
                 CompoundTag nbt = BrushItem.checkNBT(itemStack);
                 if(nbt.getInt("paint") == 0)

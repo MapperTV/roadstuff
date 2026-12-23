@@ -17,5 +17,6 @@
       "name": "block.roadstuff.blue_traffic_cone",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/blue_traffic_cone"
 }

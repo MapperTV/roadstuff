@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "D": {
       "tag": "forge:dyes/light_gray"
@@ -15,5 +16,6 @@
   ],
   "result": {
     "item": "roadstuff:light_gray_cylindrical_bollard"
-  }
+  },
+  "show_notification": true
 }

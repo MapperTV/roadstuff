@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
   "key": {
     "i": {
       "item": "roadstuff:asphalt_slab"
@@ -11,5 +12,6 @@
   ],
   "result": {
     "item": "roadstuff:asphalt"
-  }
+  },
+  "show_notification": true
 }

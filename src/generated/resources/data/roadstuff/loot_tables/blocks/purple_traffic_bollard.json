@@ -17,5 +17,6 @@
       "name": "block.roadstuff.purple_traffic_bollard",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/purple_traffic_bollard"
 }

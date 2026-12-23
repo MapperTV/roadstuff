@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
   "group": "asphalt",
   "key": {
     "B": {
@@ -19,5 +20,6 @@
   "result": {
     "count": 4,
     "item": "roadstuff:asphalt"
-  }
+  },
+  "show_notification": true
 }

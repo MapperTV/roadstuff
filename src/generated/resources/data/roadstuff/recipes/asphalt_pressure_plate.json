@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "redstone",
   "key": {
     "#": {
       "tag": "roadstuff:asphalt"
@@ -10,5 +11,6 @@
   ],
   "result": {
     "item": "roadstuff:asphalt_pressure_plate"
-  }
+  },
+  "show_notification": true
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "R": {
       "item": "roadstuff:red_reflector"
@@ -14,5 +15,6 @@
   ],
   "result": {
     "item": "roadstuff:red_small_bollard"
-  }
+  },
+  "show_notification": true
 }

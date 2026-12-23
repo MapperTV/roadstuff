@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_steel_guardrail": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "roadstuff:steel_guardrail"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "roadstuff:blue_guardrail_from_any_guardrail"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_steel_guardrail",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "roadstuff:blue_guardrail_from_any_guardrail"
+    ]
+  },
+  "sends_telemetry_event": false
+}

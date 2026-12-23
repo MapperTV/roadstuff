@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
   "key": {
     "G": {
       "tag": "forge:gravel"
@@ -9,11 +10,12 @@
     }
   },
   "pattern": [
-    "GS",
-    "SG"
+    "SG",
+    "GS"
   ],
   "result": {
     "count": 4,
     "item": "roadstuff:concrete"
-  }
+  },
+  "show_notification": true
 }

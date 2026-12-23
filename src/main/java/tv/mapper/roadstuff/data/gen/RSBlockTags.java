@@ -1,8 +1,10 @@
 package tv.mapper.roadstuff.data.gen;
 
 import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
 
-import net.minecraft.data.DataGenerator;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
@@ -16,12 +18,13 @@ import tv.mapper.roadstuff.world.level.block.RSBlockRegistry;
 
 public class RSBlockTags extends BaseBlockTags
 {
-    public RSBlockTags(DataGenerator generatorIn, String modid, ExistingFileHelper existingFileHelper)
+    public RSBlockTags(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider, String modid, ExistingFileHelper existingFileHelper)
     {
-        super(generatorIn, modid, existingFileHelper);
+        super(packOutput, lookupProvider, modid, existingFileHelper);
     }
 
-    public void addTags()
+    @Override
+    protected void addTags(HolderLookup.Provider provider)
     {
         this.tag(RSTags.Blocks.ASPHALT).add(RSBlockRegistry.ASPHALT.get());
         this.tag(RSTags.Blocks.ASPHALT_ROAD).add(RSBlockRegistry.ASPHALT.get(), RSBlockRegistry.ASPHALT_SLOPE.get());
@@ -41,6 +44,7 @@ public class RSBlockTags extends BaseBlockTags
         this.tag(RSTags.ForgeBlocks.STORAGE_BLOCKS_BITUMEN).add(RSBlockRegistry.BITUMEN_BLOCK.get());
         this.tag(Tags.Blocks.ORES).add(RSBlockRegistry.BITUMEN_ORE.get());
         this.tag(Tags.Blocks.STORAGE_BLOCKS).add(RSBlockRegistry.BITUMEN_BLOCK.get());
+        this.tag(RSTags.Blocks.GUARDRAILS).add(RSBlockRegistry.STEEL_GUARDRAIL.get());
 
         for(RegistryObject<Block> block : RSBlockRegistry.MOD_PAINTABLEBLOCKS)
         {
@@ -60,8 +64,14 @@ public class RSBlockTags extends BaseBlockTags
 
         for(int i = 0; i < Arrays.stream(DyeColor.values()).count(); i++)
         {
-            this.tag(RSTags.Blocks.REFLECTORS).add(RSBlockRegistry.REFLECTOR_BLOCKS.get(DyeColor.byId(i)).get());
-            this.tag(RSTags.Blocks.REFLECTORS).add(RSBlockRegistry.LUMINESCENT_REFLECTOR_BLOCKS.get(DyeColor.byId(i)).get());
+            this.tag(RSTags.Blocks.REFLECTORS).add(RSBlockRegistry.REFLECTOR_BLOCKS.get(DyeColor.byId(i)).get(), RSBlockRegistry.LUMINESCENT_REFLECTOR_BLOCKS.get(DyeColor.byId(i)).get());
+            this.tag(RSTags.Blocks.STANDARD_REFLECTORS).add(RSBlockRegistry.REFLECTOR_BLOCKS.get(DyeColor.byId(i)).get());
+            this.tag(RSTags.Blocks.LUMINESCENT_REFLECTORS).add(RSBlockRegistry.LUMINESCENT_REFLECTOR_BLOCKS.get(DyeColor.byId(i)).get());
+            this.tag(RSTags.Blocks.GUARDRAILS).add(RSBlockRegistry.GUARDRAIL_BLOCKS.get(DyeColor.byId(i)).get());
+            this.tag(RSTags.Blocks.TRAFFIC_CONES).add(RSBlockRegistry.TRAFFIC_CONE_BLOCKS.get(DyeColor.byId(i)).get());
+            this.tag(RSTags.Blocks.TRAFFIC_BARRELS).add(RSBlockRegistry.TRAFFIC_BARREL_BLOCKS.get(DyeColor.byId(i)).get());
+            this.tag(RSTags.Blocks.TRAFFIC_BOLLARDS).add(RSBlockRegistry.TRAFFIC_BOLLARD_BLOCKS.get(DyeColor.byId(i)).get());
+            this.tag(RSTags.Blocks.CYLINDRICAL_BOLLARDS).add(RSBlockRegistry.CYLINDRICAL_BOLLARD_BLOCKS.get(DyeColor.byId(i)).get());
         }
 
         // Tool system

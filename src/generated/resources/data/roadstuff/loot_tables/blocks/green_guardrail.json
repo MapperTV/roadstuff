@@ -17,5 +17,6 @@
       "name": "block.roadstuff.green_guardrail",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/green_guardrail"
 }

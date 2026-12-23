@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
   "key": {
     "i": {
       "tag": "roadstuff:concrete"
@@ -14,5 +15,6 @@
   ],
   "result": {
     "item": "roadstuff:concrete_fence_gate"
-  }
+  },
+  "show_notification": true
 }

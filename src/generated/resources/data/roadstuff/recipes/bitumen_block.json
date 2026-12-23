@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
   "key": {
     "x": {
       "tag": "forge:bitumen"
@@ -12,5 +13,6 @@
   ],
   "result": {
     "item": "roadstuff:bitumen_block"
-  }
+  },
+  "show_notification": true
 }

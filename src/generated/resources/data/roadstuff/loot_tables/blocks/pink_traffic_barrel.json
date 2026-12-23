@@ -17,5 +17,6 @@
       "name": "block.roadstuff.pink_traffic_barrel",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/pink_traffic_barrel"
 }

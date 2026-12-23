@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "B": {
       "tag": "forge:bitumen"
@@ -15,5 +16,6 @@
   ],
   "result": {
     "item": "roadstuff:brown_traffic_barrel"
-  }
+  },
+  "show_notification": true
 }

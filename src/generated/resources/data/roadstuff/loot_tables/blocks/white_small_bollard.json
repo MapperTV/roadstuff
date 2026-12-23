@@ -17,5 +17,6 @@
       "name": "block.roadstuff.white_small_bollard",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/white_small_bollard"
 }

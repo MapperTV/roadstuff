@@ -7,9 +7,8 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -57,7 +56,7 @@ public class GuiBrush extends Screen
     private MutableComponent textFav1 = Component.translatable("roadstuff.message.brush.gui.fav1");
     private MutableComponent textFav2 = Component.translatable("roadstuff.message.brush.gui.fav2");
 
-    private static final ResourceLocation brush_gui = new ResourceLocation(RoadStuff.MODID, "textures/gui/brush.png");
+    private static final ResourceLocation brush_gui = ResourceLocation.fromNamespaceAndPath(RoadStuff.MODID, "textures/gui/brush.png");
 
     public GuiBrush(int pattern, int paint, int color, float scroll, int[] favorites)
     {
@@ -99,13 +98,12 @@ public class GuiBrush extends Screen
     }
 
     @Override
-    public void render(PoseStack stack, int mouseX, int mouseY, float partialTicks)
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
     {
-        super.render(stack, mouseX, mouseY, partialTicks);
+        renderBackground(graphics);
+        super.render(graphics, mouseX, mouseY, partialTicks);
 
-        renderBackground(stack, 0);
-        RenderSystem.setShaderTexture(0, brush_gui);
-        blit(stack, guiLeft, guiTop, 0, 0, WIDTH, HEIGHT);
+        graphics.blit(brush_gui, guiLeft, guiTop, 0, 0, WIDTH, HEIGHT);
 
         // Draws patterns
         int j = 0;
@@ -114,8 +112,7 @@ public class GuiBrush extends Screen
         {
             if(i + (scroll * 9) < ModConstants.PATTERNS)
             {
-                RenderSystem.setShaderTexture(0, new ResourceLocation(RoadStuff.MODID, "textures/block/" + (i + (9 * scroll)) + ".png"));
-                blit(stack, guiLeft + 16 * j + 9 + j * 2, guiTop + 18 + row, 0, 0, 16, 16, 16, 16);
+                graphics.blit(ResourceLocation.fromNamespaceAndPath(RoadStuff.MODID, "textures/block/" + (i + (9 * scroll)) + ".png"), guiLeft + 16 * j + 9 + j * 2, guiTop + 18 + row, 0, 0, 16, 16, 16, 16);
 
                 j++;
                 if(j >= 9)
@@ -127,8 +124,7 @@ public class GuiBrush extends Screen
         }
 
         // Draws current selected pattern
-        RenderSystem.setShaderTexture(0, new ResourceLocation(RoadStuff.MODID, "textures/block/" + pattern + ".png"));
-        blit(stack, guiLeft + 193, guiTop + 18, 0, 0, 16, 16, 16, 16);
+        graphics.blit(ResourceLocation.fromNamespaceAndPath(RoadStuff.MODID, "textures/block/" + pattern + ".png"), guiLeft + 193, guiTop + 18, 0, 0, 16, 16, 16, 16);
 
         // Draws favorites
         int fav_y = 54;
@@ -136,8 +132,7 @@ public class GuiBrush extends Screen
         {
             if(favorites[i] != 0)
             {
-                RenderSystem.setShaderTexture(0, new ResourceLocation(RoadStuff.MODID, "textures/block/" + (favorites[i] + ".png")));
-                blit(stack, guiLeft + 193, guiTop + fav_y, 0, 0, 16, 16, 16, 16);
+                graphics.blit(ResourceLocation.fromNamespaceAndPath(RoadStuff.MODID, "textures/block/" + (favorites[i] + ".png")), guiLeft + 193, guiTop + fav_y, 0, 0, 16, 16, 16, 16);
             }
             fav_y += 18;
         }
@@ -147,7 +142,7 @@ public class GuiBrush extends Screen
         {
             posX = Math.toIntExact(Math.round((mouseX - guiLeft - 9) / 18) * 18) + guiLeft + 9;
             posY = Math.toIntExact(Math.round((mouseY - guiTop - 17) / 18) * 18) + guiTop + 18;
-            fill(stack, posX, posY, posX + 16, posY + 16, new Color(255, 255, 255, 128).getRGB());
+            graphics.fill(posX, posY, posX + 16, posY + 16, new Color(255, 255, 255, 128).getRGB());
         }
 
         // Draws hover square above favs
@@ -155,7 +150,7 @@ public class GuiBrush extends Screen
         {
             favX = Math.toIntExact(Math.round((mouseX - guiLeft - 12) / 18) * 18) + guiLeft + 13;
             favY = Math.toIntExact(Math.round((mouseY - guiTop - 17) / 18) * 18) + guiTop + 18;
-            fill(stack, favX, favY, favX + 16, favY + 16, new Color(255, 255, 255, 128).getRGB());
+            graphics.fill(favX, favY, favX + 16, favY + 16, new Color(255, 255, 255, 128).getRGB());
         }
 
         // Draws selection box around the selected pattern
@@ -163,34 +158,32 @@ public class GuiBrush extends Screen
 
         if(boxY > guiTop && boxY < guiTop + HEIGHT - 27)
         {
-            RenderSystem.setShaderTexture(0, brush_gui);
-            blit(stack, selectX, boxY, 256 - 22, 256 - 22, 22, 22);
+            graphics.blit(brush_gui, selectX, boxY, 256 - 22, 256 - 22, 22, 22);
         }
 
         String title = textTitle.getString();
-        this.font.draw(stack, title, guiLeft + WIDTH / 2 - font.width(title) / 2, guiTop + 6, 4210752);
+        graphics.drawString(this.font, title, guiLeft + WIDTH / 2 - font.width(title) / 2, guiTop + 6, 4210752, false);
 
         // Scrollbar
-        RenderSystem.setShaderTexture(0, brush_gui);
-        blit(stack, guiLeft + WIDTH - 42, (int)(guiTop + 18 + 164 * this.currentScroll), 256 - 24, 0, 12, 15);
+        graphics.blit(brush_gui, guiLeft + WIDTH - 42, (int)(guiTop + 18 + 164 * this.currentScroll), 256 - 24, 0, 12, 15);
 
         if(pattern == 0)
-            this.font.drawShadow(stack, textEraser, guiLeft + 225, guiTop + 22, new Color(255, 255, 255).getRGB());
+            graphics.drawString(this.font, textEraser, guiLeft + 225, guiTop + 22, new Color(255, 255, 255).getRGB());
         else
-            this.font.drawShadow(stack, textPattern.getString() + pattern, guiLeft + 225, guiTop + 22, new Color(255, 255, 255).getRGB());
-        this.font.drawShadow(stack, textPaint.getString() + paint, guiLeft + 225, guiTop + 40, new Color(255, 255, 255).getRGB());
-        this.font.drawShadow(stack, textColor.getString() + EnumPaintColor.getColorByID(color).getNameTranslated(), guiLeft + 225, guiTop + 58, new Color(255, 255, 255).getRGB());
+            graphics.drawString(this.font, textPattern.getString() + pattern, guiLeft + 225, guiTop + 22, new Color(255, 255, 255).getRGB());
+        graphics.drawString(this.font, textPaint.getString() + paint, guiLeft + 225, guiTop + 40, new Color(255, 255, 255).getRGB());
+        graphics.drawString(this.font, textColor.getString() + EnumPaintColor.getColorByID(color).getNameTranslated(), guiLeft + 225, guiTop + 58, new Color(255, 255, 255).getRGB());
 
         // Draw tooltip
         if(mouseX > guiLeft + 7 && mouseX < guiLeft + WIDTH - 43 && mouseY > guiTop + 14 && mouseY < guiTop + 196)
         {
             int patternHover = (posX - guiLeft - 9) / 18 + ((posY - guiTop - 9) / 18) * 9 + scroll * 9;
             if(patternHover == 0)
-                renderTooltip(stack, textEraser, mouseX, mouseY);
+                graphics.renderTooltip(this.font, textEraser, mouseX, mouseY);
             else
             {
                 MutableComponent textPatternDisplay = Component.translatable(textPattern.getString() + patternHover);
-                renderTooltip(stack, textPatternDisplay, mouseX, mouseY);
+                graphics.renderTooltip(this.font, textPatternDisplay, mouseX, mouseY);
             }
         }
         // Draw favorite tooltip
@@ -215,7 +208,7 @@ public class GuiBrush extends Screen
                 patternTooltipFinal.add(patternTooltip);
             }
 
-            renderTooltip(stack, patternTooltipFinal, Optional.empty(), mouseX, mouseY);
+            graphics.renderTooltip(this.font, patternTooltipFinal, Optional.empty(), mouseX, mouseY);
         }
 
     }

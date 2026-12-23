@@ -1,6 +1,11 @@
 package tv.mapper.roadstuff.data.gen;
 
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.data.DataGenerator;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -17,17 +22,17 @@ public class RSGenerators
         DataGenerator generator = event.getGenerator();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
-        generator.addProvider(true, new RSRecipes(generator));
-        generator.addProvider(true, new RSLootTables(generator));
-        generator.addProvider(true, new RSBlockStates(generator, modid, existingFileHelper));
-        generator.addProvider(true, new RSBlockModels(generator, modid, existingFileHelper));
-        generator.addProvider(true, new RSItemModels(generator, modid, existingFileHelper));
+        generator.addProvider(event.includeServer(), new RSRecipes(generator));
+        generator.addProvider(event.includeServer(), new LootTableProvider(generator.getPackOutput(), Collections.emptySet(), List.of(new LootTableProvider.SubProviderEntry(() -> new RSLootTables(modid), LootContextParamSets.BLOCK))));
+        generator.addProvider(event.includeClient(), new RSBlockStates(generator, modid, existingFileHelper));
+        generator.addProvider(event.includeClient(), new RSBlockModels(generator, modid, existingFileHelper));
+        generator.addProvider(event.includeClient(), new RSItemModels(generator, modid, existingFileHelper));
 
-        RSBlockTags rsBlockTags = new RSBlockTags(generator, modid, existingFileHelper);
+        RSBlockTags rsBlockTags = new RSBlockTags(generator.getPackOutput(), event.getLookupProvider(), modid, existingFileHelper);
 
-        generator.addProvider(true, rsBlockTags);
-        generator.addProvider(true, new RSItemTags(generator, rsBlockTags, existingFileHelper));
-        generator.addProvider(true, new RSLang(generator, modid, "en_us"));
-        generator.addProvider(true, new RSLang(generator, modid, "fr_fr"));
+        generator.addProvider(event.includeServer(), rsBlockTags);
+        generator.addProvider(event.includeServer(), new RSItemTags(generator.getPackOutput(), event.getLookupProvider(), rsBlockTags, existingFileHelper));
+        generator.addProvider(event.includeClient(), new RSLang(generator, modid, "en_us"));
+        generator.addProvider(event.includeClient(), new RSLang(generator, modid, "fr_fr"));
     }
 }

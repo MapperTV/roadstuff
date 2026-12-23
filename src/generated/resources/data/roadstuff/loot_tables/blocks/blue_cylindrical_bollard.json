@@ -17,5 +17,6 @@
       "name": "block.roadstuff.blue_cylindrical_bollard",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/blue_cylindrical_bollard"
 }

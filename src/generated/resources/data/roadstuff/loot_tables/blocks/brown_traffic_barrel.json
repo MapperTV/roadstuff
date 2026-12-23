@@ -17,5 +17,6 @@
       "name": "block.roadstuff.brown_traffic_barrel",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/brown_traffic_barrel"
 }

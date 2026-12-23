@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "I": {
       "tag": "forge:ingots/iron"
@@ -12,5 +13,6 @@
   ],
   "result": {
     "item": "roadstuff:paint_bucket"
-  }
+  },
+  "show_notification": true
 }

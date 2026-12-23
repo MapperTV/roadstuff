@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
   "key": {
     "#": {
       "tag": "roadstuff:concrete"
@@ -12,5 +13,6 @@
   "result": {
     "count": 6,
     "item": "roadstuff:concrete_wall"
-  }
+  },
+  "show_notification": true
 }

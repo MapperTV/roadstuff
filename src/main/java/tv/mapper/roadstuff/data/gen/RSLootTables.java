@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.Objects;
 
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -26,9 +25,16 @@ import tv.mapper.roadstuff.world.level.block.RotatableSlopeBlock;
 
 public class RSLootTables extends BaseLootTables
 {
-    public RSLootTables(DataGenerator dataGeneratorIn)
+    public RSLootTables(String modid)
     {
-        super(dataGeneratorIn);
+        super(modid);
+    }
+
+    @Override
+    protected void generate()
+    {
+        addTables();
+        lootTables.forEach(this::add);
     }
 
     @Override
@@ -44,6 +50,7 @@ public class RSLootTables extends BaseLootTables
         lootTables.put(RSBlockRegistry.CONCRETE_WALL.get(), createStandardTable(RoadStuff.MODID, RSBlockRegistry.CONCRETE_WALL.get()));
         lootTables.put(RSBlockRegistry.CONCRETE_PRESSURE_PLATE.get(), createStandardTable(RoadStuff.MODID, RSBlockRegistry.CONCRETE_PRESSURE_PLATE.get()));
         lootTables.put(RSBlockRegistry.CONCRETE_FENCE.get(), createStandardTable(RoadStuff.MODID, RSBlockRegistry.CONCRETE_FENCE.get()));
+        lootTables.put(RSBlockRegistry.CONCRETE_FENCE_GATE.get(), createStandardTable(RoadStuff.MODID, RSBlockRegistry.CONCRETE_FENCE_GATE.get()));
 
         lootTables.put(RSBlockRegistry.ASPHALT.get(), createStandardTable(RoadStuff.MODID, RSBlockRegistry.ASPHALT.get()));
         lootTables.put(RSBlockRegistry.ASPHALT_SLOPE.get(), createSlopeTable(RoadStuff.MODID, RSBlockRegistry.ASPHALT_SLOPE.get()));
@@ -76,6 +83,8 @@ public class RSLootTables extends BaseLootTables
         }
 
         lootTables.put(RSBlockRegistry.STEEL_GUARDRAIL.get(), createStandardTable(RoadStuff.MODID, RSBlockRegistry.STEEL_GUARDRAIL.get()));
+
+        lootTables.put(RSBlockRegistry.PAINT_BUCKET.get(), LootTable.lootTable());
 
         lootTables.put(RSBlockRegistry.YELLOW_BOLLARD.get(), createStandardTable(RoadStuff.MODID, RSBlockRegistry.YELLOW_BOLLARD.get()));
         lootTables.put(RSBlockRegistry.WHITE_BOLLARD.get(), createStandardTable(RoadStuff.MODID, RSBlockRegistry.WHITE_BOLLARD.get()));

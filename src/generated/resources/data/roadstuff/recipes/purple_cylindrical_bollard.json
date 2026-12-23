@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "D": {
       "tag": "forge:dyes/purple"
@@ -15,5 +16,6 @@
   ],
   "result": {
     "item": "roadstuff:purple_cylindrical_bollard"
-  }
+  },
+  "show_notification": true
 }

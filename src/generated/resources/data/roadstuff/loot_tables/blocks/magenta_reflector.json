@@ -17,5 +17,6 @@
       "name": "block.roadstuff.magenta_reflector",
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "roadstuff:blocks/magenta_reflector"
 }

@@ -35,8 +35,8 @@ public class RSBlockModels extends BaseBlockModels
 
         for(int i = 1; i < 8; i++)
         {
-            getBuilder("asphalt_slope_" + i * 2).parent(getExistingFile(new ResourceLocation("mapperbase", "block/slope_" + i * 2))).texture("base", modLoc("block/asphalt")).texture("particle", modLoc("block/asphalt"));
-            getBuilder("concrete_slope_" + i * 2).parent(getExistingFile(new ResourceLocation("mapperbase", "block/slope_" + i * 2))).texture("base", modLoc("block/concrete")).texture("particle", modLoc("block/concrete"));
+            getBuilder("asphalt_slope_" + i * 2).parent(getExistingFile(ResourceLocation.fromNamespaceAndPath("mapperbase", "block/slope_" + i * 2))).texture("base", modLoc("block/asphalt")).texture("particle", modLoc("block/asphalt"));
+            getBuilder("concrete_slope_" + i * 2).parent(getExistingFile(ResourceLocation.fromNamespaceAndPath("mapperbase", "block/slope_" + i * 2))).texture("base", modLoc("block/concrete")).texture("particle", modLoc("block/concrete"));
 
             for(int j = 1; j < ModConstants.PATTERNS; j++)
             {

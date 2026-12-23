@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lime_reflector": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "roadstuff:lime_luminescent_reflector"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "roadstuff:lime_luminescent_reflector"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_lime_reflector",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "roadstuff:lime_luminescent_reflector"
+    ]
+  },
+  "sends_telemetry_event": false
+}

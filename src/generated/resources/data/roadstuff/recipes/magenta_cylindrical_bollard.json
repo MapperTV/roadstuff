@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "D": {
       "tag": "forge:dyes/magenta"
@@ -15,5 +16,6 @@
   ],
   "result": {
     "item": "roadstuff:magenta_cylindrical_bollard"
-  }
+  },
+  "show_notification": true
 }

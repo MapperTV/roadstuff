@@ -52,7 +52,7 @@ public class ReflectorBlock extends CustomBlock implements SimpleWaterloggedBloc
     }
 
     @Override
-    public boolean isPossibleToRespawnInThis()
+    public boolean isPossibleToRespawnInThis(BlockState state)
     {
         return true;
     }

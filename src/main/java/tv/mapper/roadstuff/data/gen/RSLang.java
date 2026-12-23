@@ -2,7 +2,7 @@ package tv.mapper.roadstuff.data.gen;
 
 import java.util.Arrays;
 
-import org.codehaus.plexus.util.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import net.minecraft.data.DataGenerator;
 import net.minecraft.world.item.DyeColor;
@@ -16,7 +16,7 @@ public class RSLang extends LanguageProvider
 
     public RSLang(DataGenerator generator, String modid, String lang)
     {
-        super(generator, modid, lang);
+        super(generator.getPackOutput(), modid, lang);
         this.lang = lang;
     }
 
@@ -57,9 +57,9 @@ public class RSLang extends LanguageProvider
                     String color = DyeColor.byId(i).getSerializedName();
                     String check[] = color.split("_");
                     if(check.length > 1)
-                        color = StringUtils.capitalise(check[0]) + " " + StringUtils.capitalise(check[1]);
+                        color = StringUtils.capitalize(check[0]) + " " + StringUtils.capitalize(check[1]);
                     else
-                        color = StringUtils.capitalise(check[0]);
+                        color = StringUtils.capitalize(check[0]);
 
                     add(RSBlockRegistry.TRAFFIC_CONE_BLOCKS.get(DyeColor.byId(i)).get(), color + " Traffic Cone");
                     add(RSBlockRegistry.TRAFFIC_BARREL_BLOCKS.get(DyeColor.byId(i)).get(), color + " Traffic Barrel");
@@ -135,9 +135,9 @@ public class RSLang extends LanguageProvider
                     String color = DyeColor.byId(i).getSerializedName();
                     String check[] = color.split("_");
                     if(check.length > 1)
-                        color = StringUtils.capitalise(check[0]) + " " + StringUtils.capitalise(check[1]);
+                        color = StringUtils.capitalize(check[0]) + " " + StringUtils.capitalize(check[1]);
                     else
-                        color = StringUtils.capitalise(check[0]);
+                        color = StringUtils.capitalize(check[0]);
 
                     add(RSBlockRegistry.TRAFFIC_CONE_BLOCKS.get(DyeColor.byId(i)).get(), "Cône routier " + frColorsM[i]);
                     add(RSBlockRegistry.TRAFFIC_BARREL_BLOCKS.get(DyeColor.byId(i)).get(), "Barril routier " + frColorsM[i]);

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "P": {
       "tag": "forge:plates/steel"
@@ -15,5 +16,6 @@
   "result": {
     "count": 8,
     "item": "roadstuff:steel_guardrail"
-  }
+  },
+  "show_notification": true
 }

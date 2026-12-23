@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:purple_cylindrical_bollard_from_recolor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_white_cylindrical_bollard": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "roadstuff:white_cylindrical_bollard"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_white_cylindrical_bollard",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:purple_cylindrical_bollard_from_recolor"
+    ]
+  },
+  "sends_telemetry_event": false
+}
